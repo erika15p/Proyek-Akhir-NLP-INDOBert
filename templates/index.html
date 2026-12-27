@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentimen AI | Beranda</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-icon">AI</span>
+            <span>Sentimen AI</span>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('index') }}" class="active">Beranda</a>
+            <a href="{{ url_for('single_analysis') }}">Analisis Komentar</a>
+            <!-- <a href="{{ url_for('csv_analysis') }}">Analisis CSV</a> -->
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">NATURAL LANGUAGE PROCESSING</span>
+
+                <h1>
+                    Analisis Sentimen<br>
+                    Respon Netizen terhadap AI
+                </h1>
+
+                <p>
+                    Analisis tanggapan netizen terhadap Artificial Intelligence
+                    menggunakan model IndoBERT Base P1 yang telah melalui
+                    proses fine-tuning.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="{{ url_for('single_analysis') }}"
+                       class="btn btn-primary">
+                        Mulai Analisis
+                    </a>
+
+                    <!-- <a href="{{ url_for('csv_analysis') }}"
+                       class="btn btn-outline">
+                        Analisis Dataset
+                    </a> -->
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="ai-card">
+                    <div class="ai-symbol">AI</div>
+                    <h3>IndoBERT</h3>
+                    <p>Sentiment Classification</p>
+
+                    <div class="mini-result">
+                        <span class="negative">Negatif</span>
+                        <span class="neutral">Netral</span>
+                        <span class="positive">Positif</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section sentiment-section">
+            <div class="section-heading">
+                <span class="eyebrow">KATEGORI KLASIFIKASI</span>
+                <h2>Tiga Kategori Sentimen</h2>
+                <p>
+                    Model mengelompokkan komentar ke dalam tiga kelas sentimen.
+                </p>
+            </div>
+
+            <div class="sentiment-grid">
+
+                <div class="sentiment-card negative-card">
+                    <span class="sentiment-dot"></span>
+                    <h3>Negatif</h3>
+                    <p>
+                        Komentar yang menunjukkan kritik,
+                        ketidakpuasan, atau penolakan terhadap AI.
+                    </p>
+                </div>
+
+                <div class="sentiment-card neutral-card">
+                    <span class="sentiment-dot"></span>
+                    <h3>Netral</h3>
+                    <p>
+                        Komentar yang bersifat informatif,
+                        deskriptif, atau tidak menunjukkan
+                        kecenderungan sentimen yang kuat.
+                    </p>
+                </div>
+
+                <div class="sentiment-card positive-card">
+                    <span class="sentiment-dot"></span>
+                    <h3>Positif</h3>
+                    <p>
+                        Komentar yang menunjukkan dukungan,
+                        kepuasan, atau apresiasi terhadap AI.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="eyebrow">MODEL PERFORMANCE</span>
+                <h2>Evaluasi Performa Model</h2>
+                <p>
+                    Hasil evaluasi model IndoBERT Base P1
+                    berdasarkan pengujian pada 157 data uji.
+                </p>
+            </div>
+
+            <!-- METRIK UTAMA -->
+
+            <div class="dashboard-grid">
+
+                <div class="stat-card">
+                    <span>Accuracy</span>
+                    <h2>92%</h2>
+                    <p>Tingkat prediksi benar</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Precision</span>
+                    <h2>90%</h2>
+                    <p>Macro Average</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>Recall</span>
+                    <h2>81%</h2>
+                    <p>Macro Average</p>
+                </div>
+
+                <div class="stat-card">
+                    <span>F1-Score</span>
+                    <h2>85%</h2>
+                    <p>Macro Average</p>
+                </div>
+
+            </div>
+
+            <div class="analysis-card">
+
+                <div class="card-heading">
+                    <h2>Informasi Evaluasi</h2>
+                </div>
+
+                <p style="color: var(--muted); font-size: 14px;">
+                    Model IndoBERT Base P1 memperoleh accuracy sebesar
+                    92% pada 157 data pengujian. Nilai weighted F1-score
+                    sebesar 92% menunjukkan performa klasifikasi yang
+                    baik dengan mempertimbangkan distribusi jumlah data
+                    pada setiap kelas sentimen.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <section class="about-section">
+            <div>
+                <span class="eyebrow">MODEL YANG DIGUNAKAN</span>
+                <h2>IndoBERT Base P1</h2>
+                <p>
+                    Aplikasi memanfaatkan IndoBERT Base P1 yang telah
+                    di-fine-tuning untuk tugas klasifikasi sentimen
+                    berbahasa Indonesia. Sebelum prediksi, komentar
+                    melalui tahap preprocessing dan tokenisasi.
+                </p>
+            </div>
+
+            <div class="model-info">
+                <div>
+                    <strong>Model</strong>
+                    <span>IndoBERT Base P1</span>
+                </div>
+
+                <div>
+                    <strong>Metode</strong>
+                    <span>Fine-Tuning</span>
+                </div>
+
+                <div>
+                    <strong>Klasifikasi</strong>
+                    <span>3 Kelas Sentimen</span>
+                </div>
+
+                <div>
+                    <strong>Framework</strong>
+                    <span>Flask</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>
+            Aplikasi Analisis Sentimen Respon Netizen terhadap AI
+        </p>
+        <span>Natural Language Processing · IndoBERT</span>
+    </footer>
+
+</body>
+</html>

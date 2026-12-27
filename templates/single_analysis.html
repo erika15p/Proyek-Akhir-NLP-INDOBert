@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Komentar | Sentimen AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-icon">AI</span>
+            <span>Sentimen AI</span>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Beranda</a>
+            <a href="{{ url_for('single_analysis') }}" class="active">Analisis Komentar</a>
+            <!-- <a href="{{ url_for('csv_analysis') }}">Analisis CSV</a> -->
+        </nav>
+    </header>
+
+    <main class="page-container">
+
+        <section class="page-heading">
+            <span class="eyebrow">SINGLE TEXT ANALYSIS</span>
+            <h1>Analisis Sentimen Komentar</h1>
+            <p>
+                Masukkan komentar netizen untuk mengetahui
+                tanggapan mereka terhadap Artificial Intelligence.
+            </p>
+        </section>
+
+
+        <section class="analysis-card">
+
+            <div class="card-heading">
+                <h2>Masukkan Komentar</h2>
+                <p>
+                    Model IndoBERT akan memproses komentar dan
+                    mengklasifikasikannya ke dalam tiga kategori sentimen.
+                </p>
+            </div>
+
+            <form id="sentimentForm">
+
+                <label for="comment">Teks Komentar</label>
+
+                <textarea
+                    id="comment"
+                    name="comment"
+                    rows="6"
+                    placeholder="Contoh: AI sangat membantu pekerjaan manusia..."
+                    required></textarea>
+
+                <div class="form-footer">
+                    <span>Pastikan komentar tidak kosong.</span>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="analyzeButton">
+                        Analisis Sentimen
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <section id="loading" class="loading-box hidden">
+            <div class="loader"></div>
+            <p>Sedang menganalisis komentar menggunakan IndoBERT...</p>
+        </section>
+
+
+        <section id="errorBox" class="error-box hidden">
+            <p id="errorMessage"></p>
+        </section>
+
+
+        <section id="resultSection" class="result-section hidden">
+
+            <div class="result-heading">
+                <span class="eyebrow">HASIL PREDIKSI</span>
+                <h2>Hasil Analisis Sentimen</h2>
+            </div>
+
+            <div class="result-summary">
+
+                <div class="result-main">
+                    <span>Prediksi Sentimen</span>
+                    <h2 id="sentimentResult">-</h2>
+                </div>
+
+                <div class="result-confidence">
+                    <span>Confidence Score</span>
+                    <h2 id="confidenceResult">0%</h2>
+                </div>
+
+            </div>
+
+
+            <div class="result-detail">
+
+                <h3>Hasil Preprocessing</h3>
+
+                <div class="clean-text-box" id="cleanText">
+                    -
+                </div>
+
+            </div>
+
+
+            <div class="result-detail">
+
+                <h3>Probabilitas Setiap Kelas</h3>
+
+                <div class="probability-item">
+                    <div class="probability-label">
+                        <span>Negatif</span>
+                        <strong id="negativeValue">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar negative-bar"
+                             id="negativeBar"></div>
+                    </div>
+                </div>
+
+
+                <div class="probability-item">
+                    <div class="probability-label">
+                        <span>Netral</span>
+                        <strong id="neutralValue">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar neutral-bar"
+                             id="neutralBar"></div>
+                    </div>
+                </div>
+
+
+                <div class="probability-item">
+                    <div class="probability-label">
+                        <span>Positif</span>
+                        <strong id="positiveValue">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-bar positive-bar"
+                             id="positiveBar"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button
+                type="button"
+                class="btn btn-outline"
+                onclick="resetAnalysis()">
+                Analisis Komentar Lain
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Analisis Sentimen Respon Netizen terhadap AI</p>
+        <span>IndoBERT Base P1 · Flask</span>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

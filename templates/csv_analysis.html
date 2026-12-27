@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analisis CSV | Sentimen AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            <span class="brand-icon">AI</span>
+            <span>Sentimen AI</span>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Beranda</a>
+            <a href="{{ url_for('single_analysis') }}">Analisis Komentar</a>
+            <!-- <a href="{{ url_for('csv_analysis') }}" class="active">Analisis CSV</a> -->
+        </nav>
+    </header>
+
+
+    <main class="page-container">
+
+        <section class="page-heading">
+            <span class="eyebrow">BULK SENTIMENT ANALYSIS</span>
+
+            <h1>Analisis Sentimen Dataset</h1>
+
+            <p>
+                Unggah dataset komentar netizen untuk melakukan
+                analisis sentimen secara otomatis menggunakan IndoBERT.
+            </p>
+        </section>
+
+
+        <section class="analysis-card">
+
+            <div class="card-heading">
+                <h2>Unggah Dataset CSV</h2>
+
+                <p>
+                    Pilih file CSV yang berisi komentar netizen.
+                    Pastikan dataset memiliki kolom teks komentar.
+                </p>
+            </div>
+
+
+            <form id="csvForm" enctype="multipart/form-data">
+
+                <div class="upload-area">
+
+                    <div class="upload-icon">📁</div>
+
+                    <h3>Pilih File Dataset</h3>
+
+                    <p>Format file yang didukung: CSV</p>
+
+                    <input
+                        type="file"
+                        id="csvFile"
+                        name="file"
+                        accept=".csv"
+                        required>
+
+                    <label for="csvFile" class="btn btn-outline">
+                        Pilih File CSV
+                    </label>
+
+                    <p id="fileName" class="file-name">
+                        Belum ada file dipilih
+                    </p>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="textColumn">
+                        Nama Kolom Komentar
+                    </label>
+
+                    <input
+                        type="text"
+                        id="textColumn"
+                        name="text_column"
+                        value="text"
+                        placeholder="Contoh: text"
+                        required>
+
+                    <small>
+                        Sesuaikan dengan nama kolom yang berisi komentar
+                        pada dataset CSV.
+                    </small>
+
+                </div>
+
+
+                <div class="form-footer">
+
+                    <span>Maksimal ukuran file 20 MB.</span>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                        id="csvAnalyzeButton">
+                        Mulai Analisis
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <section id="csvLoading" class="loading-box hidden">
+
+            <div class="loader"></div>
+
+            <h3>Sedang Menganalisis Dataset</h3>
+
+            <p>
+                IndoBERT sedang melakukan prediksi sentimen
+                pada komentar dalam dataset.
+            </p>
+
+            <p id="csvStatus">
+                Mohon tunggu...
+            </p>
+
+        </section>
+
+
+        <section id="csvError" class="error-box hidden">
+            <p id="csvErrorMessage"></p>
+        </section>
+
+
+        <section id="csvSuccess" class="result-section hidden">
+
+            <div class="result-heading">
+                <span class="eyebrow">ANALISIS SELESAI</span>
+
+                <h2>Dataset Berhasil Dianalisis</h2>
+
+                <p>
+                    Hasil klasifikasi sentimen berhasil diproses.
+                    Unduh file untuk melihat seluruh hasil analisis.
+                </p>
+            </div>
+
+
+            <div class="result-summary">
+
+                <div class="result-main">
+                    <span>Status Analisis</span>
+                    <h2>Berhasil</h2>
+                </div>
+
+                <div class="result-confidence">
+                    <span>Nama File Hasil</span>
+                    <h2 class="file-result-name">
+                        hasil_analisis_sentimen.csv
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="result-detail">
+
+                <h3>Kolom Hasil Analisis</h3>
+
+                <ul>
+                    <li><strong>clean_text</strong> – hasil preprocessing.</li>
+                    <li><strong>sentiment</strong> – hasil klasifikasi sentimen.</li>
+                    <li><strong>confidence</strong> – tingkat keyakinan prediksi.</li>
+                    <li><strong>prob_negatif</strong> – probabilitas sentimen negatif.</li>
+                    <li><strong>prob_netral</strong> – probabilitas sentimen netral.</li>
+                    <li><strong>prob_positif</strong> – probabilitas sentimen positif.</li>
+                </ul>
+
+            </div>
+
+
+            <a id="downloadResult"
+               class="btn btn-primary"
+               href="#">
+                Download Hasil Analisis
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>Analisis Sentimen Respon Netizen terhadap AI</p>
+        <span>IndoBERT Base P1 · Flask</span>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
