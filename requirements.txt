@@ -1,0 +1,8 @@
+
+Flask
+torch
+transformers
+pandas
+safetensors
+sentencepiece
+huggingface_hub
